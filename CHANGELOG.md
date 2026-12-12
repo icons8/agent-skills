@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](htt
 The plugin version lives in four manifests that have to agree: `plugin.json`,
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 
+## [0.7.2] — 2026-12-14
+
+The `icons8` skill steers agents away from searches that come back empty for reasons that are not a missing icon.
+
+### Fixed
+
+- **An empty search in the chosen pack no longer ends the search.** The pack holds only part of the catalogue (`pajama`: 71 hits across all styles, none in `m_outlined`). On zero the agent repeats the query without `platform`, keeps hits from the chosen or a neighbouring pack, then rewords, and reports a concept as missing only after that.
+- **One rule for `category`.** The filter takes only an exact lowercase `apiCode`. `Popular` is the display name of `free-icons`, and `Popular`, `Logos`, `Sports`, `interface` return 0 (`logos` works, `Logos` does not). The skill no longer says "prefer `category: Popular`" next to "`Logos` returns 0".
+- **Pack codes come from `list_platforms`.** The skill no longer states how many packs there are (the list is longer than the old figure and keeps growing) and tells the agent never to invent or build a code from a display name. `fluent-systems-regular`, which the skill called unlisted, is listed.
+- **PNG-only packs are named.** `3d-fluent`, `3d-fluency`, `3d-plastilina`, `3d-stickle`, `3d-sugary` and `fuzzy` have no SVG on any plan. Their search hits carry `pngOnly: true`, so the agent takes them as PNG with `get_icon_png_url`; `get_icon_svg` refuses them with `code: png_only` and counts no download.
+- **An animated search that returns nothing no longer stalls.** About one icon in fifty moves, so `animated=True` with a `platform` often finds nothing. The agent retries once with a broader word, then takes the static icon from the same pack. The pack lock still wins over motion.
+- **Plural queries.** `pajamas` returns nothing, `pajama` returns dozens. Before giving up, the agent retries the singular, then a simpler subject of one or two words.
+
 ## [0.7.1] — 2026-11-16
 
 `illustration-animator` gets a newer simple-animation module and asks for a plot before it builds.

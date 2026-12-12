@@ -71,17 +71,31 @@ understand.
 of the first icon. Two of ~40 concepts are always missing from any given pack.
 
 **2. Pick the pack once.** See `references/PACKS.md`. One pack per project, chosen from the
-context table below. Use the exact `apiCode`. Never a partial name: `wired` silently resolves
-to `Dusk_Wired`, `material` to `androidL` (Material Filled), `office` to `office40`, while
-`forma`, `glyph`, `sf` and `tiny` return zero results.
+context table below. Take the `apiCode` from `list_platforms` (it has
+two pages, read both before you decide a code does not exist), never invented. A partial name either resolves silently to another pack (`wired` to `Dusk_Wired`,
+`material` to `androidL` (Material Filled), `office` to `office40`) or returns zero results
+(`forma`, `glyph`, `sf`, `tiny`). The list is longer than any table in this skill, so ask it
+instead of counting packs.
 
 **3. One search per concept, always with `platform`.**
 `search_icons(query="settings", platform="m_outlined", animated=False, amount=10)`
 The filter is what makes search useful: those 10 results are now 10 different metaphors
 instead of 10 styles of one. Cost is about 1k tokens at `amount=10`, 2.6k at 30 (max 100).
-Do not search the same concept twice, and do not re-search to "double check" a pick.
+Do not search the same concept twice, and do not re-search to "double check" a pick. An
+empty result is the one exception, see the next paragraph.
 `animated=False` keeps animated `--vN` variants, which rank high, out of a static screen;
 drop it only for the icons you mean to animate.
+
+**Zero results is not the end.** A pack covers only part of the catalogue: `pajama` has 71
+hits across all styles and none in `m_outlined`. So on `countAll` 0 do not stop. Go in this
+order: the singular, if the word is a plural; the same query with no `platform`, keeping only
+hits from the pack you chose or from a neighbouring pack of the same kind (mono next to mono,
+see `references/PACKS.md`); then a plain word or a synonym (see
+[Recovering from a bad search](#recovering-from-a-bad-search)). Only when all of that is
+empty, report the concept as missing. Say which pack lacked it and which one you borrowed
+from, so the user can decide about a mixed screen. If `icons8.json` exists (step 0), do not
+borrow: that pack is the only pack. Report the concept as missing from it, name the closest
+hit in another pack and let the user decide.
 
 **4. Score the candidates** with the rules below, then **look at them**. Build one contact
 sheet and open it, no MCP calls needed:
@@ -114,8 +128,8 @@ no round of approval in between? Then "approved" means "the set you just used on
 finish the layout on PNG, look at it, and only then fetch SVG for the icons that stayed. The
 rule exists to stop you pulling forty SVGs while still choosing, not to make you ship PNG
 where the project wants vectors. Set `fill="currentColor"` on monochrome
-icons so CSS drives the color. Skip this step entirely for color, 3D and hand-drawn packs:
-their SVG is huge and a PNG at 2x is the better asset.
+icons so CSS drives the color. Skip this step entirely for color and hand-drawn packs:
+their SVG is huge and a PNG at 2x is the better asset. A PNG-only pack has no SVG at all.
 
 ## Reject these
 
@@ -132,8 +146,9 @@ The user's complaint is "settings should be a plain gear, not a gear with extra 
 | 1px-stroke mono packs at 96px+ | looks thin and unfinished | `p1em`, `tiny-glyph` on a landing hero |
 | A second pack anywhere on the screen | this is the one thing users notice | `m_outlined` plus `ios7`, both mono, still visibly mismatched |
 
-Prefer, in order: exact plain `commonName` match, then `category: Popular` or `User Interface`,
-then the shortest name that still means the concept.
+Prefer, in order: exact plain `commonName` match, then a result `category` of `User Interface`
+(a field you read, not a filter value, see Gotchas), then the shortest name that still means
+the concept.
 
 `category` is a comma-joined list. Read it as a set: one bad label inside it does not condemn the
 icon. The plain bell is tagged `Business,Logos,User Interface`, the standard warning triangle
@@ -157,11 +172,20 @@ both of them away.
   non-empty before writing a file.
 - `img.icons8.com` with `format=svg` returns 403 `PAID_FORMAT`. SVG only comes through the MCP,
   which uses the account's key. There is no shortcut.
-- `list_platforms` returns 98 packs and still misses live ones (`fluent` and
-  `fluent-systems-regular` work in search but are not in the list). A missing code is not proof
-  the pack is gone.
-- The `category` filter takes an `apiCode` (`user-interface`), not a display name (`Logos`
-  returns 0). `category="free-icons"` is a working free-only filter.
+- PNG-only packs (`3d-fluent`, `3d-fluency`, `3d-plastilina`, `3d-stickle`, `3d-sugary`,
+  `fuzzy`) have no SVG on any plan. Their search hits carry `pngOnly: true`: take them with
+  `get_icon_png_url`. `get_icon_svg` refuses such an icon with `code: png_only` and a free PNG
+  `url`, and counts no download.
+- Some plurals return zero where the singular returns dozens (`pajamas`: 0, `pajama`: 71;
+  `lentils`, `crosshairs` too), but `shoes` and `books` work, so only a zero tells you. Before
+  giving up on a query, retry the singular, then a simpler subject of one or two words.
+- The `category` filter takes only an exact lowercase `apiCode` (`user-interface`, `logos`,
+  `free-icons`). Display names and invented values return 0: `Logos`, `Popular`, `Sports`,
+  `interface` all do, and `logos` works while `Logos` does not. `Popular` is the display name
+  of `free-icons` (`home` + `free-icons` = 146 icons), so filter with `free-icons`. That
+  category holds only free icons, so a concept with none returns 0 under a valid code
+  (`rocket`). Take the code from `list_categories` (it returns 10 by default: pass
+  `limit=60`), never guess it.
 - Platform codes are case sensitive: `FLUENT` returns 0.
 - `commonName` is shared across packs only where the pack has that icon (`filled-trash` exists
   in 12 packs, `ios7` calls its trash `full-trash`). To move a set to another pack, re-run the
@@ -179,12 +203,18 @@ Keyboard focus never starts motion. It never loops on hover or click, and naviga
 list rows, empty and error states never move. Hover and click take Lottie only: gif and apng
 loop forever by construction. The motion has to say what the action says (the only animated
 link in `m_outlined` breaks apart: right for Unlink, wrong for Copy link); in doubt, static.
-Read `references/ANIMATION.md` before animating anything.
+Only about one icon in fifty moves, so `animated=True` often returns zero (with a `platform`,
+and for a rare concept without one): the pack has no moving twin. Retry once with a broader
+word, then search the same pack with `animated=False`, take the static icon and say it is
+static. Read
+`references/ANIMATION.md` before animating anything.
 
 ## Recovering from a bad search
 
 Zero results or junk means the wording is wrong, not that the icon is missing. Search matches
-names and tags, so ask for the object Icons8 would have drawn:
+names and tags, so ask for the object Icons8 would have drawn. Try in this order: the
+singular (`pajamas` to `pajama`), the same query with no `platform` (step 3), then one or two
+plain words for the object, then a synonym from the table.
 
 | Instead of | Search | You get |
 | --- | --- | --- |

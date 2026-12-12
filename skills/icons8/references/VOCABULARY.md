@@ -46,8 +46,9 @@ so look at them before shipping.
 `touch-id`, `fingerprint`, `barcode`).
 
 Rule: if `countAll` is 0-2, or the only hit sits in category `Logos`, the wording is wrong.
-Reword to the physical object an illustrator would draw, then search again. One retry, then
-tell the user the concept is missing from this pack.
+Reword to the physical object an illustrator would draw, then search again. Then follow
+step 3 in `SKILL.md`: the singular, the same query with no `platform`, a synonym. Only after
+that, tell the user the concept is missing from this pack.
 
 ## Suffixes and prefixes
 
@@ -67,7 +68,8 @@ The `category` field in every search result predicts whether the icon belongs in
 
 | Category | Verdict |
 | --- | --- |
-| `Popular`, `User Interface` | UI-safe, these are the curated everyday icons |
+| `User Interface` | UI-safe, these are the curated everyday icons |
+| `Popular` | the free set (`free-icons`), not a quality signal: judge the drawing |
 | `Editing`, `Files`, `Arrows`, `Data`, `Messaging`, `Media Controls` | fine, check the drawing |
 | `Industry`, `Transport`, `Household`, `Science`, `Farming` | literal objects, wrong in a toolbar |
 | `Logos` alone, or a name ending in `-logo` | a brand, never a generic UI icon |
@@ -79,6 +81,11 @@ what `apple-settings` looks like) or when the name itself is brand-shaped. The s
 the literal-object categories: `error`, the standard warning triangle, is tagged
 `Industry,User Interface`.
 
-`category` in filters takes the `apiCode` (`user-interface`, `free-icons`, `time-and-date`), not
-the display name. `list_categories` returns all 60 with their subcategories.
-`category="free-icons"` narrows to the free set.
+The table above reads the `category` field of a result, which holds display names. The
+`category` filter is a different thing: it takes only an exact lowercase `apiCode`
+(`user-interface`, `logos`, `free-icons`, `time-and-date`). Display names and invented values
+(`Logos`, `Popular`, `Sports`, `interface`) return 0, and `logos` works while `Logos` does not.
+`Popular` is the display name of `free-icons`, so `category="free-icons"` is how you filter
+to it. It holds only free icons, so a concept with none (`rocket`) returns 0 under a valid
+code. `list_categories` has 60 codes with their subcategories; it returns 10 by default, so
+pass `limit=60`.

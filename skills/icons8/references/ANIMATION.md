@@ -40,6 +40,11 @@ the counter) happens without it too.
 
 - `search_icons(query, platform=<the lock's pack>, animated=True)`. No animated
   version in the pack means the icon stays static. Never switch packs for motion.
+- **Zero results are normal here.** Only about one icon in fifty moves, so with a `platform`
+  many searches come back empty (`umbrella` in `m_outlined`). The same call returns nothing
+  again, so do not repeat it. Retry once with a broader word, then search the same pack with
+  `animated=False` and use the static icon. Dropping `platform` shows animated
+  twins in other packs: it tells you the motion exists elsewhere, you still do not switch.
 - Animated icons are separate ids with a `--vN` suffix (`like--v2`,
   `home--v4`). For them the `--vN` rejection rule in `SKILL.md` does not apply,
   but look at the still: it can be a different drawing from the plain icon.
