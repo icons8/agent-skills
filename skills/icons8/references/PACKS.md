@@ -84,6 +84,23 @@ For inactive plus active states, take both from the same family:
 
 The same `commonName` usually exists in both halves of a pair, so the drawings line up.
 
+## Packs that look alike
+
+For borrowing an icon the chosen pack lacks: look in the same row first, then in the
+neighbouring rows of the same colour. `list_platforms` gives `isColor`; fill and weight are here.
+
+| Look | Packs | Line weight |
+| --- | --- | --- |
+| Mono outline | `m_outlined` (siblings `m_rounded`, `m_sharp`), `ios7`, `fluent-systems-regular`, `win10`, `p1em`, `parakeet-line`, `Dusk_Wired` | medium |
+| Mono outline, thin to bold | `forma-thin`, `forma-light`, `forma-bold` | set by the name |
+| Mono outline, thick | `puffy` | thick |
+| Mono filled | `androidL`, `ios_filled`, `fluent-systems-filled`, `forma-light-filled`, `parakeet-filled`, `puffy-filled` | not applicable |
+| Mono small solid glyph | `ios11`, `tiny-glyph`, `glyph-neue` | not applicable |
+| Color, flat | `color`, `plumpy`, `dusk`, `office40` | not applicable |
+
+Packs that are not in the table (`carbon_copy`, `dotty`, themed sets) have a voice of their
+own: borrow from them last.
+
 ## Traps
 
 - **Partial names resolve silently.** `wired` gives `Dusk_Wired`, `material` gives `androidL`,

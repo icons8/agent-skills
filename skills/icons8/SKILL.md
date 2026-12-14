@@ -88,14 +88,23 @@ drop it only for the icons you mean to animate.
 
 **Zero results is not the end.** A pack covers only part of the catalogue: `pajama` has 71
 hits across all styles and none in `m_outlined`. So on `countAll` 0 do not stop. Go in this
-order: the singular, if the word is a plural; the same query with no `platform`, keeping only
-hits from the pack you chose or from a neighbouring pack of the same kind (mono next to mono,
-see `references/PACKS.md`); then a plain word or a synonym (see
-[Recovering from a bad search](#recovering-from-a-bad-search)). Only when all of that is
-empty, report the concept as missing. Say which pack lacked it and which one you borrowed
-from, so the user can decide about a mixed screen. If `icons8.json` exists (step 0), do not
-borrow: that pack is the only pack. Report the concept as missing from it, name the closest
-hit in another pack and let the user decide.
+order: the singular, if the word is a plural; then the same query with no `platform`, and
+borrow from what comes back, closest look first:
+
+1. A pack that looks like the chosen one: the same colour (mono or color), the same fill
+   (outline or filled) and the nearest line weight. `references/PACKS.md` lists them under
+   "Packs that look alike". Take the hit from the nearest one.
+2. Only if no such pack has it, any other pack.
+
+If nothing comes back at all, try a plain word or a synonym (see
+[Recovering from a bad search](#recovering-from-a-bad-search)), and only when all of that is
+empty report the concept as missing.
+
+Every borrowed icon comes with a warning to the user, in the same message as the pick: the
+concept is missing from the chosen pack, which pack it was taken from, and how it differs
+(colour, fill, line weight), so the user can decide about a mixed screen. If `icons8.json`
+exists (step 0), do not borrow: that pack is the only pack. Report the concept as missing
+from it, name the closest hit in another pack and let the user decide.
 
 **4. Score the candidates** with the rules below, then **look at them**. Build one contact
 sheet and open it, no MCP calls needed:
