@@ -63,8 +63,9 @@
 | `isometric` / `isometric-line` | Isometric | 1,245 / 1,222 | 50 | technical diagrams, never UI |
 | `doodle`, `comic`, `retro`, `neon`, `papercut`, `matisse`, `stitch`, `arcade` | themed | 1,000-2,500 | 32-120 | when the whole page has that voice |
 
-Everything else (`emoji`, `hands`, `mini-stickers`, `flat_round`, `poly`, `tapes`, `3d-*`, ...)
-is a niche set under 2,500 icons. Call `list_platforms` when you need one.
+Everything else (`emoji`, `hands`, `mini-stickers`, `flat_round`, `poly`, `tapes`, ...)
+is a niche set under 2,500 icons. Call `list_platforms` when you need one. Skip `3d-fluent`,
+`3d-stickle` and `3d-sugary` for now: they are listed but return 0 for every query.
 
 ## Outline plus filled pairs
 

@@ -80,6 +80,14 @@ to `Dusk_Wired`, `material` to `androidL` (Material Filled), `office` to `office
 The filter is what makes search useful: those 10 results are now 10 different metaphors
 instead of 10 styles of one. Cost is about 1k tokens at `amount=10`, 2.6k at 30 (max 100).
 Do not search the same concept twice, and do not re-search to "double check" a pick.
+**Zero results is not the end.** A pack covers only part of the catalogue: `pajama` has 71
+hits across all styles and none in `m_outlined`. So on `countAll` 0 do not stop and do not
+give up on the concept: repeat the same query with no `platform`, then keep only hits from
+the pack you chose or from a neighbouring pack of the same kind (mono next to mono, see
+`references/PACKS.md`). Still empty: reword (singular, synonym, see
+[Recovering from a bad search](#recovering-from-a-bad-search)). Only when all of that is
+empty, report the concept as missing. Say which pack lacked it and which one you borrowed
+from, so the user can decide about a mixed screen.
 `animated=False` keeps animated `--vN` variants, which rank high, out of a static screen;
 drop it only for the icons you mean to animate.
 
@@ -132,8 +140,8 @@ The user's complaint is "settings should be a plain gear, not a gear with extra 
 | 1px-stroke mono packs at 96px+ | looks thin and unfinished | `p1em`, `tiny-glyph` on a landing hero |
 | A second pack anywhere on the screen | this is the one thing users notice | `m_outlined` plus `ios7`, both mono, still visibly mismatched |
 
-Prefer, in order: exact plain `commonName` match, then `category: Popular` or `User Interface`,
-then the shortest name that still means the concept.
+Prefer, in order: exact plain `commonName` match, then a category of `User Interface`, then
+the shortest name that still means the concept.
 
 `category` is a comma-joined list. Read it as a set: one bad label inside it does not condemn the
 icon. The plain bell is tagged `Business,Logos,User Interface`, the standard warning triangle
@@ -160,9 +168,15 @@ both of them away.
 - `list_platforms` returns 98 packs and still misses live ones (`fluent` and
   `fluent-systems-regular` work in search but are not in the list). A missing code is not proof
   the pack is gone.
-- The `category` filter takes an `apiCode` (`user-interface`), not a display name (`Logos`
-  returns 0). `category="free-icons"` is a working free-only filter.
+- The `category` filter takes only an exact lowercase `apiCode` (`user-interface`, `logos`,
+  `free-icons`). Display names and invented values return 0: `Logos`, `Popular`, `Sports`,
+  `interface` all do, and `logos` works while `Logos` does not. `Popular` is the display name
+  of `free-icons` (`home` + `free-icons` = 146 icons), so filter with `free-icons`. Take the
+  code from `list_categories`, never guess it.
 - Platform codes are case sensitive: `FLUENT` returns 0.
+- `3d-fluent`, `3d-stickle` and `3d-sugary` are in `list_platforms` but return 0 for every
+  query for now (a search-side bug). Do not pick them or fall back to them. Take a color pack
+  such as `color` or `plumpy` until this note is removed.
 - `commonName` is shared across packs only where the pack has that icon (`filled-trash` exists
   in 12 packs, `ios7` calls its trash `full-trash`). To move a set to another pack, re-run the
   searches, do not translate ids.
@@ -183,7 +197,9 @@ Read `references/ANIMATION.md` before animating anything.
 
 ## Recovering from a bad search
 
-Zero results or junk means the wording is wrong, not that the icon is missing. Search matches
+Zero results or junk means the wording or the pack is wrong, not that the icon is missing.
+Plural and rare words fail: `pajamas` and `pebbles` return 0 everywhere, `pajama` and `pebble`
+find them. Try the singular first, then a synonym (`pebble` → `rock`, `stone`). Search matches
 names and tags, so ask for the object Icons8 would have drawn:
 
 | Instead of | Search | You get |

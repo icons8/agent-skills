@@ -79,6 +79,10 @@ what `apple-settings` looks like) or when the name itself is brand-shaped. The s
 the literal-object categories: `error`, the standard warning triangle, is tagged
 `Industry,User Interface`.
 
-`category` in filters takes the `apiCode` (`user-interface`, `free-icons`, `time-and-date`), not
-the display name. `list_categories` returns all 60 with their subcategories.
-`category="free-icons"` narrows to the free set.
+The table above reads the `category` field of a result, which holds display names. The
+`category` filter is a different thing: it takes only an exact lowercase `apiCode`
+(`user-interface`, `logos`, `free-icons`, `time-and-date`). Display names and invented values
+(`Logos`, `Popular`, `Sports`, `interface`) return 0, and `logos` works while `Logos` does not.
+`Popular` is the display name of `free-icons`, so `category="free-icons"` is how you filter
+to it (it also narrows to the free set). `list_categories` returns all 60 codes with their
+subcategories.
