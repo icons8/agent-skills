@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](htt
 The plugin version lives in four manifests that have to agree: `plugin.json`,
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 
-## [0.7.2] — 2026-12-14
+## [0.7.2] — 2026-12-15
 
 The `icons8` skill steers agents away from searches that come back empty for reasons that are not a missing icon.
 
