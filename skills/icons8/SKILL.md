@@ -193,7 +193,7 @@ both of them away.
   `interface` all do, and `logos` works while `Logos` does not. `Popular` is the display name
   of `free-icons` (`home` + `free-icons` = 146 icons), so filter with `free-icons`. That
   category holds only free icons, so a concept with none returns 0 under a valid code
-  (`rocket`). Take the code from `list_categories` (it returns 10 by default: pass
+  (`rocket`). Take the code from `list_categories` (it returns 10 by default: set
   `limit=60`), never guess it.
 - Platform codes are case sensitive: `FLUENT` returns 0.
 - `commonName` is shared across packs only where the pack has that icon (`filled-trash` exists

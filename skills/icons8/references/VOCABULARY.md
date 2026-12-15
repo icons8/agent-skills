@@ -88,4 +88,4 @@ The table above reads the `category` field of a result, which holds display name
 `Popular` is the display name of `free-icons`, so `category="free-icons"` is how you filter
 to it. It holds only free icons, so a concept with none (`rocket`) returns 0 under a valid
 code. `list_categories` has 60 codes with their subcategories; it returns 10 by default, so
-pass `limit=60`.
+set `limit=60`.

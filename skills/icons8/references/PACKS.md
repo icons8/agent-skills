@@ -2,7 +2,7 @@
 
 One pack per project. `list_platforms` returns every pack with `apiCode`, `isColor`,
 `iconsCount` and `recommendedSize` (two pages; the tables below are a shortlist and their
-counts drift). Take the `apiCode` from that list and pass it exactly to `search_icons`.
+counts drift). Take the `apiCode` from that list and give it exactly to `search_icons`.
 Never build a code from a pack's display name: `fluent` and `fluent-systems-regular` are
 codes, `fluency` is not (it may silently resolve to `fluent`).
 

@@ -52,7 +52,7 @@ the counter) happens without it too.
   own SVG and PNG, and a player with `autoplay: false` already shows frame 0,
   so the resting icon is the player itself: no separate SVG to fetch.
 - A plain search ranks animated variants high (`home` in `ios7`: three of the
-  top five). Pass `animated=False` when they crowd out the plain icon.
+  top five). Set `animated=False` when they crowd out the plain icon.
 
 ## 3. Check that the motion says what the action says
 
