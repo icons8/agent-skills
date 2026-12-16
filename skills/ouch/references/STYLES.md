@@ -7,7 +7,7 @@ once for the whole project.
 
 ## Resolve the id first
 
-Pass `style` as the exact `pretty_id` from `list_illustrations_styles`. A
+Use `style` as the exact `pretty_id` from `list_illustrations_styles`. A
 partial or invented value does not raise an error, it returns
 `{"total": 0, "illustrations": []}` — which reads like an empty catalog and
 sends you looking for a different subject instead of a different id.

@@ -24,10 +24,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
       - run: python -m unittest discover -s tests -v
@@ -36,12 +36,12 @@ jobs:
       # Claude Code's own validator with the directory profile. It needs no sign-in. It checks a subset of the
       # portal's rules (not the Verified-organization gate, which `check_directory_package.py` covers), and
       # --strict also fails on warnings. The version is pinned; raise it on purpose.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: npm install --global @anthropic-ai/claude-code@2.1.322
       - run: claude plugin validate --profile directory --strict "$RUNNER_TEMP/lite"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: directory-package
           path: ${{ runner.temp }}/lite
@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: directory-package
           path: lite
@@ -99,7 +99,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: directory-package
           path: lite

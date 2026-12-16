@@ -1,7 +1,10 @@
 # Packs
 
-98 packs, one project. `list_platforms` returns them all with `apiCode`, `isColor`,
-`iconsCount` and `recommendedSize`. Always pass the exact `apiCode` to `search_icons`.
+One pack per project. `list_platforms` returns every pack with `apiCode`, `isColor`,
+`iconsCount` and `recommendedSize` (two pages; the tables below are a shortlist and their
+counts drift). Take the `apiCode` from that list and give it exactly to `search_icons`.
+Never build a code from a pack's display name: `fluent` and `fluent-systems-regular` are
+codes, `fluency` is not (it may silently resolve to `fluent`).
 
 ## Choosing, in order
 
@@ -29,7 +32,7 @@
 | `ios7` | iOS 27 Outlined | 11,177 | 50 | best coverage in outline |
 | `ios_filled` | iOS 27 Filled | 10,661 | 50 | filled twin of `ios7` |
 | `ios11` | iOS 27 Glyph | 8,223 | 30 | small solid glyphs |
-| `fluent-systems-regular` | Windows 11 Regular | not listed | 24 | Windows apps (works in search, missing from `list_platforms`) |
+| `fluent-systems-regular` | Windows 11 Outline | 9,319 | 48 | Windows apps |
 | `fluent-systems-filled` | Windows 11 Filled | 8,785 | 24 | filled twin of the above |
 | `win10` | Windows 10 | 9,196 | 32 | desktop, wide coverage |
 | `forma-light` / `-regular-filled` / `-bold` / `-thin` | Forma family | ~3,450 each | 24 | when you need a specific stroke weight; `-sharp` variants for square corners |
@@ -63,8 +66,12 @@
 | `isometric` / `isometric-line` | Isometric | 1,245 / 1,222 | 50 | technical diagrams, never UI |
 | `doodle`, `comic`, `retro`, `neon`, `papercut`, `matisse`, `stitch`, `arcade` | themed | 1,000-2,500 | 32-120 | when the whole page has that voice |
 
-Everything else (`emoji`, `hands`, `mini-stickers`, `flat_round`, `poly`, `tapes`, `3d-*`, ...)
+Everything else (`emoji`, `hands`, `mini-stickers`, `flat_round`, `poly`, `tapes`, ...)
 is a niche set under 2,500 icons. Call `list_platforms` when you need one.
+
+**PNG-only packs** (`3d-fluent`, `3d-fluency`, `3d-plastilina`, `3d-stickle`, `3d-sugary`,
+`fuzzy`) have no SVG on any plan. Their hits carry `pngOnly: true`: take them with
+`get_icon_png_url`. `get_icon_svg` refuses them with `code: png_only` and counts no download. They are color packs: for product UI take a mono pack.
 
 ## Outline plus filled pairs
 
@@ -77,14 +84,31 @@ For inactive plus active states, take both from the same family:
 
 The same `commonName` usually exists in both halves of a pair, so the drawings line up.
 
+## Packs that look alike
+
+For borrowing an icon the chosen pack lacks: look in the same row first, then in the
+neighbouring rows of the same colour. `list_platforms` gives `isColor`; fill and weight are here.
+
+| Look | Packs | Line weight |
+| --- | --- | --- |
+| Mono outline | `m_outlined` (siblings `m_rounded`, `m_sharp`), `ios7`, `fluent-systems-regular`, `win10`, `p1em`, `parakeet-line`, `Dusk_Wired` | medium |
+| Mono outline, thin to bold | `forma-thin`, `forma-light`, `forma-bold` | set by the name |
+| Mono outline, thick | `puffy` | thick |
+| Mono filled | `androidL`, `ios_filled`, `fluent-systems-filled`, `forma-light-filled`, `parakeet-filled`, `puffy-filled` | not applicable |
+| Mono small solid glyph | `ios11`, `tiny-glyph`, `glyph-neue` | not applicable |
+| Color, flat | `color`, `plumpy`, `dusk`, `office40` | not applicable |
+
+Packs that are not in the table (`carbon_copy`, `dotty`, themed sets) have a voice of their
+own: borrow from them last.
+
 ## Traps
 
 - **Partial names resolve silently.** `wired` gives `Dusk_Wired`, `material` gives `androidL`,
   `ios` gives `ios7`, `office` gives `office40`. Others (`forma`, `glyph`, `sf`, `tiny`) return
   zero. Codes are case sensitive: `FLUENT` returns zero. Always check the `platform` field in
   the response equals what you asked for.
-- **`list_platforms` is incomplete.** `fluent` and `fluent-systems-regular` return results in
-  search but are absent from the 98-item list.
+- **Plurals can return zero.** `pajamas` finds nothing, `pajama` finds 71. Retry the singular
+  before you decide a pack lacks an icon.
 - **Coverage is per pack, not per catalog.** `m_outlined` has no plain outline `star`
   (`star--v2` and `star--v3` are a star inside a star, `filled-star` is the clean one) while
   `ios7` has a plain `star` (id 104). Same for `home`: `m_outlined` starts at `home--v2`.
