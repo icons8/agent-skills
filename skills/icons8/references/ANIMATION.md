@@ -137,7 +137,9 @@ scripts, inline `lottie_light.min.js` too (about 170 KB).
 <button aria-label="Settings"><span class="i8-anim" data-icon="settings" data-trigger="hover"></span></button>
 <span class="i8-anim" data-icon="loading" data-trigger="loading" hidden></span>
 
-<script src="https://cdn.jsdelivr.net/npm/lottie-web@5/build/player/lottie_light.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js"
+  integrity="sha384-Gr3FGWSrOz4fzm9bvrWwhuQH87JMUCLlOTaHhpddbnlHHWCZPxMeQ3KUPsomzIii"
+  crossorigin="anonymous"></script>
 <script>
   // One entry per icon: the string from get_icon_animation (or its saved file), parsed.
   const ICONS = { send: {}, like: {}, settings: {}, loading: {} };
