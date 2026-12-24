@@ -283,7 +283,7 @@ even for one extra icon:
   },
   "illustrations": {
     "style": "notion-line-art",
-    "slots": { "hero": { "id": "6a3d01f2fae3aa473512807f", "file": "assets/hero.svg" } }
+    "slots": { "hero": { "id": "<illustration id>", "file": "assets/hero.svg" } }
   },
   "tokens": { "iconColor": "--foreground", "accent": "--primary", "radius": "--radius" }
 }
