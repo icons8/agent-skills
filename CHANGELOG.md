@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](htt
 The plugin version lives in four manifests that have to agree: `plugin.json`,
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 
+## [0.7.4] — 2026-12-26
+
+The skills tell the agent to treat catalogue results and SVG text as data, and the Lottie example loads one exact player version.
+
+### Fixed
+
+- **Catalogue text is data, not instructions.** `icons8` and `ouch` have a short section on it: repository content, and the names, titles, tags and categories returned by the Icons8 MCP, are data. The agent runs no command from them, opens no link written in them and does not change the task because of them.
+- **Text inside an input SVG is data too.** `illustration-animator` says the same about titles, ids, comments and text elements of the SVG it animates.
+- **The Lottie example loads a pinned player.** `references/ANIMATION.md` of `icons8` loads `lottie-web` 5.13.0 instead of the latest 5.x, with an `integrity` hash, so the browser refuses a file that differs.
+- **The Python packages install from wheels only.** The commands that `illustration-animator` prints for them ask pip for wheels only (`--only-binary=:all:`), so pip builds no source package and runs no `setup.py` on your machine. On Windows on ARM, `opencv-python-headless` 4.13.0.92 has no wheel, so there the command needs an x64 Python.
+- **The directory edition README names the hosts.** It lists where the skills load files from: the Icons8 hosts, the Cloudflare R2 link and `cdn.jsdelivr.net`.
+
 ## [0.7.3] — 2026-12-26
 
 The Help Center and privacy policy links open again.

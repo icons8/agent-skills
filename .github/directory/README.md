@@ -11,6 +11,16 @@ placeholders, broken icon imports, keyboard reach, contrast and token drift.
 It connects to the Icons8 MCP server at `https://mcp.icons8.com/mcp/`. Installing the plugin
 registers the server, and the first call opens the Icons8 sign-in in the browser.
 
+Besides the MCP server, these hosts serve files:
+
+- `img.icons8.com`: icon files (PNG, gif and apng). The URL holds an icon id, a format and a size.
+- `ouch-prod-var-cdn.icons8.com` and `ouch-prod-src-cdn.icons8.com`: illustration and animation
+  previews.
+- `*.r2.cloudflarestorage.com`: the original illustration file, through a presigned link that the MCP
+  server issues. The link is valid for one hour.
+- `cdn.jsdelivr.net`: the lottie-web player. A page with an animated icon loads it in the visitor's
+  browser.
+
 ## What this edition contains
 
 This edition holds the skills that need no program on your machine: Markdown skill documents,
