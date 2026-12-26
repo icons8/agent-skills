@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](htt
 The plugin version lives in four manifests that have to agree: `plugin.json`,
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 
+## [0.7.3] — 2026-12-26
+
+The Help Center and privacy policy links open again.
+
+### Fixed
+
+- **The links point to `chat.icons8.com`.** The links to the Help Center, the article about the Icons8 MCP server and the privacy policy returned 404. The Claude plugin manifest and the README now point to the same pages on `chat.icons8.com`.
+
 ## [0.7.2] — 2026-12-16
 
 The `icons8` skill steers agents away from searches that come back empty for reasons that are not a missing icon.
@@ -138,7 +146,7 @@ The plugin is ready for Anthropic's plugin directory. The Icons8 server is now d
 
 - **A listing for the Claude directory.** `.claude-plugin/plugin.json` carries a display name, the
   Icons8 logo as its icon, and links to the
-  [privacy policy](https://intercom.help/icons8-7fb7577e8170/en/articles/7228039-privacy-policy),
+  [privacy policy](https://chat.icons8.com/hc/icons8-support/articles/7228039-privacy-policy),
   the [terms and conditions](https://icons8.com/terms-and-conditions), the
   [contact page](https://icons8.com/contact) for support and the README as documentation. Without
   the icon the directory would show the publisher's GitHub avatar.

@@ -342,7 +342,7 @@ The plugin has no hooks and starts no background process. Everything below happe
 
 The skills do not send your source code, your files or your conversation to any of these hosts.
 Icons8 operates all of them; the last one is the Cloudflare R2 storage that holds Icons8 originals.
-The [Icons8 privacy policy](https://intercom.help/icons8-7fb7577e8170/en/articles/7228039-privacy-policy) covers what the server keeps.
+The [Icons8 privacy policy](https://chat.icons8.com/hc/icons8-support/articles/7228039-privacy-policy) covers what the server keeps.
 
 In your project, the skills write `icons8.json` (the lock file), the asset files you approve, and a
 `sheet.html` contact sheet to choose from. They edit your UI code where you ask them to. When a
@@ -426,8 +426,8 @@ It does not need the MCP server or an Icons8 account. It needs Node.js; the firs
 Report a bug or a wrong icon choice in
 [GitHub Issues](https://github.com/icons8/agent-skills/issues). Report a security issue privately
 through the [Icons8 contact page](https://icons8.com/contact), not in a public issue. For your Icons8 account, plan or
-billing, use the [Icons8 Help Center](https://intercom.help/icons8-7fb7577e8170). The Help Center
-also explains [what the Icons8 MCP server is](https://intercom.help/icons8-7fb7577e8170/en/articles/13569445-what-s-the-icons8-mcp-server).
+billing, use the [Icons8 Help Center](https://chat.icons8.com/hc/icons8-support/en). The Help Center
+also explains [what the Icons8 MCP server is](https://chat.icons8.com/hc/icons8-support/articles/13569445-what-s-the-icons8-mcp-server).
 
 ## License
 
