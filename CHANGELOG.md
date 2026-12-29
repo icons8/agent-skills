@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](htt
 The plugin version lives in four manifests that have to agree: `plugin.json`,
 `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 
+## [0.7.4] — 2026-12-29
+
+### Fixed
+
+- **The still frame of an animated illustration goes on a page only when it is clean.** The `ouch` skill now checks `animation.watermarked`: on `false` the agent uses the 1200×1200 frame, on `true` it takes the clean standard PNG (up to 456 px) instead.
+
 ## [0.7.3] — 2026-12-28
 
 The Help Center and privacy policy links open again.
