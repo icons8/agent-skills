@@ -57,8 +57,19 @@ preview with **no transparency** (opaque `#F7F7F7`), watermarked unless the
 account has a plan. They are for choosing. This is failure mode 2 from
 `SKILL.md`, unchanged.
 
-`animation.poster` is the exception: 1200×1200, transparent, clean, permanent.
-It ships, and it is the right still for a reduced-motion or no-video fallback.
+`animation.poster` is the still frame. Whether it ships depends on
+`animation.watermarked` in the same block, so read that first:
+
+- **`false`: it ships.** A 1200×1200 PNG, transparent, clean, permanent, and the
+  right still for a reduced-motion or no-video fallback. An account whose plan
+  covers illustrations gets it, and so does everyone for a work with
+  `free_distribution: true`.
+- **`true`: it does not ship.** A WebP about 368px wide with the "Icons8 Ouch"
+  watermark, for choosing only. For a still on the page call
+  `get_illustration_png_url(size="standard")` and save the file: transparent,
+  clean, no plan needed, 456px at most on the long side. Without a plan there is
+  no larger clean still of that work. Do not upscale it to fill a hero: pick a
+  smaller slot, or tell the user that a larger still needs a plan.
 
 What ships comes from `get_illustration_animation`. Its URLs are presigned and
 die in an hour, so download at once.
@@ -92,7 +103,7 @@ cannot play HEVC, skips it and takes webm. Both end up transparent.
 
 `poster` is not decoration. It is the first frame (measured difference 0.31, so
 no jump on start) and it is what shows before the video loads and under reduced
-motion.
+motion. Save it from `animation.poster` only when section 3 says it ships.
 
 ## 5. Lottie, when the illustration has it
 
