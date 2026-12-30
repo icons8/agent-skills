@@ -109,9 +109,10 @@ function detect({ python, nodeModules } = {}) {
   has = has || probe(py);
   for (const m of REQUIRED) if (!has[m]) out.missing.push(m);
   // vtracer is optional like oxipng: only scripts/trace_png.py (a PNG to an SVG) uses it, so the rest of the simple path runs without it.
-  if (!has.vtracer) (out.optional = out.optional || []).push(`vtracer: not found. Only scripts/trace_png.py (tracing a PNG) needs it; install it with ${py} -m pip install ${PIP.vtracer} when that step is wanted.`);
+  if (!has.vtracer) (out.optional = out.optional || []).push(`vtracer: not found. Only scripts/trace_png.py (tracing a PNG) needs it; install it with ${py} -m pip install --only-binary=:all: ${PIP.vtracer} when that step is wanted.`);
   const pip = out.missing.map((m) => PIP[m] || m);
-  if (pip.length) out.install.push(`${py} -m pip install ${pip.join(' ')}`);
+  // Wheels only: pip builds no source package, so no setup.py runs on the user's machine.
+  if (pip.length) out.install.push(`${py} -m pip install --only-binary=:all: ${pip.join(' ')}`);
   const nm = cfg.nodeModules && fs.existsSync(path.join(cfg.nodeModules, 'canvaskit-wasm', 'package.json'));
   if (!nm) { out.missing.push('canvaskit-wasm 0.41.1 (Skottie)'); out.install.push('node engine/bin/setup.js   (installs the engine\'s pinned npm packages, canvaskit-wasm included, into ~/.animator/deps)'); out.nodeModules = null; }
   return out;
